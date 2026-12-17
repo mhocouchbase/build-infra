@@ -23,7 +23,7 @@ rootdir:
         # 365 days is enough for this requirment
         # All other installers everywhere for 90 days
         "^(?!.*-gpu-).*enterprise.*linux.*.deb": 365
-        ".*-gpu-.*": 90
+        ".*-gpu-.*": 60
         "^(?!.*enterprise.*linux.*.deb).*(deb|rpm|dmg|msi)": 90
         # All debug files other than *.deb
         "^(?!.*enterprise.*linux.*.deb).*(debug|dbg).*": 60
@@ -60,3 +60,5 @@ rootdir:
       REMOVE:
         # All likely installer and other large artifacts and checksums.
         ".*(deb|rpm|msi|zip|dmg|nupkg|apk|war|aar|jar|tar.gz|tgz|md5|sha256)": 180
+        # Debug symbol files
+        ".*\\.debug": 180
